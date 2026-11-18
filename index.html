@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Programação Nov/Dez 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: tela inicial com dois botões (Novembro, Dezembro); cada semana é uma tela, meio de semana à esquerda e fim de semana à direita, programa completo e serviço de campo abaixo. */
+:root {
+  --bg: #f1f4f8;
+  --surface: #ffffff;
+  --fg: #14202e;
+  --muted: #5a6a7d;
+  --line: #d5dde8;
+  --accent: #17446b;
+  --accent-fg: #ffffff;
+  --soft: #e4ecf5;
+  --yellow: #fbd23a;
+  --yellow-ink: #3a2c00;
+  --sec-tes: #475467;
+  --sec-min: #8f6200;
+  --sec-vida: #8a1c3a;
+  --sec-fg: #ffffff;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1520; --surface: #162130; --fg: #e8eef5; --muted: #9aabbe; --line: #2a3a4d;
+    --accent: #7db4e6; --accent-fg: #0b1824; --soft: #1e2d3f; --yellow: #f2c72b; --yellow-ink: #2a2000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1520; --surface: #162130; --fg: #e8eef5; --muted: #9aabbe; --line: #2a3a4d;
+  --accent: #7db4e6; --accent-fg: #0b1824; --soft: #1e2d3f; --yellow: #f2c72b; --yellow-ink: #2a2000;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+/* Início */
+.eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { margin: 4px 0 2px; font-family: var(--font-display); font-size: 34px; line-height: 1.1; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); }
+.months { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+@media (min-width: 560px) { .months { grid-template-columns: 1fr 1fr; } }
+.month {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  background: var(--accent); color: var(--accent-fg);
+  padding: 22px 20px; border-radius: 14px; min-height: 120px; justify-content: flex-end;
+}
+.month .m-name { font-family: var(--font-display); font-size: 28px; font-weight: 700; }
+.month .m-meta { font-size: 14px; opacity: .85; }
+
+/* Semana */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.back { font-weight: 600; padding: 8px 12px; margin-left: -12px; border-radius: 8px; color: var(--accent); }
+.month-label { font-family: var(--font-display); font-weight: 600; color: var(--muted); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.chip {
+  flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.chip[aria-current="page"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.chip.asm { border-color: var(--yellow); box-shadow: inset 0 -3px 0 var(--yellow); }
+.week-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h2 { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.15; }
+.badge { font-size: 12px; font-weight: 600; background: var(--soft); color: var(--accent); padding: 3px 9px; border-radius: 999px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.col h3, .campo h3 { margin: 0; font-family: var(--font-display); font-size: 15px; line-height: 1.2; }
+.date { margin: -8px 0 0; font-size: 12px; color: var(--muted); }
+dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.row { min-width: 0; }
+dt { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.row.hl { background: var(--yellow); color: var(--yellow-ink); padding: 8px 10px; border-radius: 10px; }
+.row.hl dt { color: var(--yellow-ink); opacity: .8; }
+.spk { display: block; }
+.cong { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.num { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; }
+.vago { display: inline-block; padding: 2px 10px; border: 1.5px dashed var(--muted); border-radius: 8px; color: var(--muted); font-weight: 600; }
+.none { margin: 0; color: var(--muted); font-size: 14px; }
+.asm-card { background: var(--yellow); color: var(--yellow-ink); border-radius: 14px; padding: 22px 18px; display: flex; flex-direction: column; gap: 4px; }
+.asm-card strong { font-family: var(--font-display); font-size: 22px; }
+
+/* Programa completo e campo */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+summary { cursor: pointer; padding: 14px 14px; font-weight: 600; font-family: var(--font-display); font-size: 15px; }
+.prog-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.leit { margin: 0; font-weight: 600; }
+.meta-line { margin: 0; font-size: 13px; color: var(--muted); }
+.sec { margin-top: 6px; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--sec-fg); }
+.sec.tes { background: var(--sec-tes); }
+.sec.min { background: var(--sec-min); }
+.sec.vida { background: var(--sec-vida); }
+.parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.parts li { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: 8px; }
+.pn { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
+.pt { overflow-wrap: anywhere; }
+.pt i { font-style: normal; font-size: 12px; background: var(--soft); color: var(--accent); padding: 1px 7px; border-radius: 6px; white-space: nowrap; }
+.pt em { font-style: normal; color: var(--muted); font-size: 13px; }
+.pt small { display: block; color: var(--muted); font-size: 12px; }
+.pr { grid-column: 2; font-weight: 600; color: var(--accent); overflow-wrap: anywhere; }
+.campo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.campo .date { margin: -8px 0 0; }
+.slots { gap: 8px; }
+.slot { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: baseline; }
+.slot dt { text-transform: none; letter-spacing: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
+.slot dd { margin: 0; }
+.horarios { margin-top: 2px; }
+.tbl { overflow-x: auto; padding: 0 14px 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pager a { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px; font-weight: 600; font-size: 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pager a small { font-weight: 400; color: var(--muted); font-size: 12px; }
+.pager .next { text-align: right; }
+.pager .off { visibility: hidden; }
+</style>
+
+<main class="wrap" id="app"></main>
+
+<script>
+function P(n, t, min, resp, tag, obs) { return { n: n, t: t, min: min, resp: resp, tag: tag || '', obs: obs || '' }; }
+var JOIAS = 'Joias espirituais', LEIT = 'Leitura da Bíblia', EST = 'Estudo bíblico de congregação', DIR = 'Dirigente / leitor';
+var CASA = 'Casa em casa', DEMO = 'Demonstração';
+
+var WEEKS = [
+  { id: 'nov-1', mes: 'nov', label: '2–8', title: '2 a 8 de novembro', ini: '2026-11-02', fim: '2026-11-08',
+    meio: { data: 'Qua, 4 de novembro', pres: 'OSCAR', limpeza: 'OSCAR, MARILEIDE S., MARIANGELA, VANESSA', ind: 'DAVID', vol: 'CARLA', av: 'MARIANGELA',
+      prog: { leitura: 'Jeremias 49-50', cI: '01', oI: 'OSCAR', cF: '33', oF: 'DAVID',
+        tesouros: [P(1, 'Ajude outros a se beneficiar da misericórdia de Jeová', 10, 'STREAM'), P(2, JOIAS, 10, 'OSCAR'), P(3, LEIT, 4, 'STREAM', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'MARILEIDE C. / GISELE', CASA), P(5, 'Cultivando o interesse', 4, 'MARIANGELA / ZÉLIA', CASA), P(6, 'Fazendo discípulos', 5, 'RAQUEL / MARILEIDE S.', DEMO)],
+        vida: { cantico: '44', itens: [P(7, 'Nunca se esqueça do que Jeová se lembra', 15, 'DAVID'), P(8, EST, 30, 'OSCAR / DAVID', '', DIR)] } } },
+    fds: { data: 'Sáb, 7 de novembro', pres: 'THIAGO', leitor: 'THIAGO', sentinela: 'OSCAR', limpeza: 'LAURA, CIDA, GISELE', ind: 'OSCAR', vol: 'CARLA', av: 'MARIANGELA',
+      orador: { nome: 'Ramon Lima', cong: 'Central Delmiro Gouveia-AL', num: 'Nº 36' } },
+    campo: { data: 'Ter, 3 de novembro', slots: [['6:30 às 8:00', 'OSCAR, MARILEIDE S.'], ['8:00 às 9:30', 'MARIANGELA, VANESSA'], ['9:30 às 11:00', 'GISELE, MARILEIDE C.']] } },
+
+  { id: 'nov-2', mes: 'nov', label: '9–15', title: '9 a 15 de novembro', ini: '2026-11-09', fim: '2026-11-15',
+    meio: { data: 'Qua, 11 de novembro', pres: 'DAVID', limpeza: 'THIAGO, ADRIANA, ZÉLIA, VANESSA', ind: 'THIAGO', vol: 'ADRIANA', av: 'VANESSA',
+      prog: { leitura: 'Jeremias 51-52', cI: '98', oI: 'DAVID', cF: '150', oF: 'THIAGO',
+        tesouros: [P(1, 'Não siga o exemplo de Zedequias', 10, 'OSCAR'), P(2, JOIAS, 10, 'DAVID'), P(3, LEIT, 4, 'THIAGO', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'LAURA / CIDA', CASA), P(5, 'Iniciando conversas', 4, 'AMANDA / CARLA', CASA), P(6, 'Discurso', 5, 'OSCAR')],
+        vida: { cantico: '10', itens: [P(7, 'Nossos donativos dão glória ao belo nome de Jeová', 15, 'DAVID'), P(8, EST, 30, 'THIAGO / OSCAR', '', DIR)] } } },
+    fds: { data: 'Sáb, 14 de novembro', pres: 'THIAGO', leitor: 'OSCAR', sentinela: 'OSCAR', limpeza: 'MARILEIDE C., CIDA, RAQUEL', ind: 'OSCAR', vol: 'ADRIANA', av: 'VANESSA',
+      orador: { nome: 'Daniel', cong: "Olho D'Água das Casado", num: 'Esb. 54' } },
+    campo: { data: 'Ter, 10 de novembro', slots: [['6:30 às 8:00', 'OSCAR, MARILEIDE S.'], ['8:00 às 9:30', 'DAVID, CARLA'], ['9:30 às 11:00', 'RAQUEL, MARIANGELA']] } },
+
+  { id: 'nov-3', mes: 'nov', label: '16–22', title: '16 a 22 de novembro', ini: '2026-11-16', fim: '2026-11-22',
+    meio: { data: 'Qua, 18 de novembro', pres: 'THIAGO', limpeza: 'DAVID, CARLA, MARIANGELA, ADRIANA', ind: 'DAVID', vol: 'VANESSA', av: 'MARIANGELA',
+      prog: { leitura: 'Lamentações 1-2', cI: '28', oI: 'THIAGO', cF: '75', oF: 'THIAGO',
+        tesouros: [P(1, 'Uma reação compreensível diante de uma terrível perda', 10, 'DAVID'), P(2, JOIAS, 10, 'THIAGO'), P(3, LEIT, 4, 'STREAM', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'VANESSA / RAQUEL', 'Testemunho informal'), P(5, 'Cultivando o interesse', 4, 'GISELE / ADRIANA', 'Testemunho público'), P(6, 'O que você diria?', 6, 'DAVID')],
+        vida: { cantico: '117', itens: [P(7, 'Não se esqueça de nossos irmãos e irmãs inativos', 15, 'OSCAR'), P(8, EST, 30, 'THIAGO / OSCAR', '', DIR)] } } },
+    fds: { data: 'Sáb, 21 de novembro', pres: 'OSCAR', leitor: 'THIAGO', sentinela: 'OSCAR', limpeza: 'LAURA, CIDA, GISELE', ind: 'THIAGO', vol: 'VANESSA', av: 'MARIANGELA',
+      orador: { nome: 'Petrucio Morais', cong: 'Barra Nova', num: 'Nº 23' } },
+    campo: { data: 'Ter, 17 de novembro', slots: [['6:30 às 8:00', 'VANESSA, MARILEIDE S.'], ['8:00 às 9:30', 'DAVID, CARLA'], ['9:30 às 11:00', 'GISELE, ADRIANA']] } },
+
+  { id: 'nov-4', mes: 'nov', label: '23–29', title: '23 a 29 de novembro', ini: '2026-11-23', fim: '2026-11-29',
+    meio: { data: 'Qua, 25 de novembro', pres: 'OSCAR', limpeza: 'OSCAR, MARILEIDE S., VANESSA, MARIANGELA', ind: 'DAVID', vol: 'MARIANGELA', av: 'VANESSA',
+      prog: { leitura: 'Lamentações 3-5', cI: '158', oI: 'OSCAR', cF: '74', oF: 'DAVID',
+        tesouros: [P(1, 'Não desista quando passar por provações', 10, 'THIAGO'), P(2, JOIAS, 10, 'OSCAR'), P(3, LEIT, 4, 'DAVID', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'MARILEIDE S. / ZÉLIA', CASA), P(5, 'Iniciando conversas', 4, 'CIDA / MARIANGELA', 'Testemunho informal'), P(6, 'Discurso', 5, 'STREAM')],
+        vida: { cantico: '109', itens: [P(7, 'Ajude os cuidadores a não desanimar', 10, 'THIAGO'), P(8, EST, 30, 'DAVID / THIAGO', '', DIR)] } } },
+    fds: { data: 'Sáb, 28 de novembro', pres: 'OSCAR', leitor: 'OSCAR', sentinela: 'OSCAR', limpeza: 'RAQUEL, MARILEIDE C., ZÉLIA', ind: 'THIAGO', vol: 'MARIANGELA', av: 'VANESSA',
+      orador: { nome: 'Renato', cong: 'Xingó', num: 'Esb. 100' } },
+    campo: { data: 'Ter, 24 de novembro', slots: [['6:30 às 8:00', 'OSCAR, MARILEIDE S.'], ['8:00 às 9:30', 'VANESSA, RAQUEL'], ['9:30 às 11:00', 'MARILEIDE C., ZÉLIA']] } },
+
+  { id: 'dez-1', mes: 'dez', label: '30/11–6', title: '30 de novembro a 6 de dezembro', ini: '2026-11-30', fim: '2026-12-06',
+    meio: { data: 'Ter, 1 de dezembro', pres: 'OSCAR', limpeza: 'THIAGO, ZÉLIA, ADRIANA, MARIANGELA', ind: 'DAVID', vol: 'CARLA', av: 'MARIANGELA',
+      prog: { leitura: 'Ezequiel 1-2', cI: '33', oI: 'OSCAR', cF: '', oF: 'DAVID',
+        tesouros: [P(1, 'Acompanhe o passo do carro celestial de Jeová', 10, 'THIAGO'), P(2, JOIAS, 10, 'OSCAR'), P(3, LEIT, 4, 'THIAGO', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'MARIANGELA / AMANDA', CASA), P(5, 'Fazendo discípulos', 5, 'VANESSA / GISELE', 'Testemunho informal'), P(6, 'Discurso', 4, 'DAVID')],
+        vida: { cantico: '63', itens: [P(7, 'Necessidades locais', 15, 'THIAGO'), P(8, 'Discurso de serviço', 30, 'ANTÔNIO CABRAL')] } } },
+    fds: { data: 'Sáb, 5 de dezembro', pres: 'THIAGO', leitor: 'THIAGO', sentinela: 'DAVID', limpeza: 'AMANDA, GISELE, CIDA', ind: 'OSCAR', vol: 'CARLA', av: 'MARIANGELA',
+      orador: null },
+    campo: { data: 'Ter, 1 de dezembro', slots: [['6:30 às 8:00', 'OSCAR, MARILEIDE S.'], ['8:00 às 9:30', 'RAQUEL, VANESSA'], ['9:30 às 11:00', 'GISELE, ZÉLIA']] } },
+
+  { id: 'dez-2', mes: 'dez', label: '7–13', title: '7 a 13 de dezembro', ini: '2026-12-07', fim: '2026-12-13',
+    meio: { data: 'Qua, 9 de dezembro', pres: 'DAVID', limpeza: 'DAVID, CARLA, VANESSA, ADRIANA', ind: 'THIAGO', vol: 'ADRIANA', av: 'VANESSA',
+      prog: { leitura: 'Ezequiel 3-4', cI: '71', oI: 'DAVID', cF: '7', oF: 'THIAGO',
+        tesouros: [P(1, 'Por que não temos medo de pregar?', 10, 'OSCAR'), P(2, JOIAS, 10, 'DAVID'), P(3, LEIT, 4, 'THIAGO', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'LAURA / GISELE', CASA), P(5, 'Iniciando conversas', 4, 'MARILEIDE S. / MARILEIDE C.', 'Testemunho público'), P(6, 'Fazendo discípulos', 5, 'CARLA / MARIANGELA', DEMO)],
+        vida: { cantico: '161', itens: [P(7, 'Necessidades locais', 15, 'OSCAR'), P(8, EST, 30, 'THIAGO / OSCAR', '', DIR)] } } },
+    fds: { data: 'Sáb, 12 de dezembro', pres: 'THIAGO', leitor: 'OSCAR', sentinela: 'DAVID', limpeza: 'RAQUEL, ZÉLIA, MARIANGELA', ind: 'THIAGO', vol: 'ADRIANA', av: 'VANESSA',
+      orador: { nome: 'Marcelo Bueno', cong: 'Central Delmiro Gouveia', num: 'Nº 142' } },
+    campo: { data: 'Ter, 8 de dezembro', slots: [['6:30 às 8:00', 'MARIANGELA, ADRIANA'], ['8:00 às 9:30', 'DAVID, CARLA'], ['9:30 às 11:00', 'RAQUEL, MARILEIDE C.']] } },
+
+  { id: 'dez-3', mes: 'dez', label: '14–19', title: '14 a 19 de dezembro', ini: '2026-12-14', fim: '2026-12-20', assembleia: true,
+    campo: { data: 'Ter, 15 de dezembro', slots: [['6:30 às 8:00', 'OSCAR, MARILEIDE S.'], ['8:00 às 9:30', 'RAQUEL, ADRIANA'], ['9:30 às 11:00', 'VANESSA, GISELE']] } },
+
+  { id: 'dez-4', mes: 'dez', label: '21–27', title: '21 a 27 de dezembro', ini: '2026-12-21', fim: '2026-12-27',
+    meio: { data: 'Qua, 23 de dezembro', pres: 'THIAGO', limpeza: 'OSCAR, MARILEIDE S., TELMA, VANESSA', ind: 'OSCAR', vol: 'CARLA', av: 'DAVID',
+      prog: { leitura: 'Ezequiel 7-8', cI: '128', oI: 'THIAGO', cF: '154', oF: 'OSCAR',
+        tesouros: [P(1, 'O dia de Jeová virá na hora certa', 10, 'DAVID'), P(2, JOIAS, 10, 'THIAGO'), P(3, LEIT, 4, 'OSCAR', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'CIDA / VANESSA', CASA), P(5, 'Cultivando o interesse', 4, 'ZÉLIA / GISELE', CASA), P(6, 'Fazendo discípulos', 5, 'ADRIANA / RAQUEL', DEMO)],
+        vida: { cantico: '139', itens: [P(7, 'Pense nas consequências', 15, 'OSCAR'), P(8, EST, 30, 'DAVID / OSCAR', '', DIR)] } } },
+    fds: { data: 'Sáb, 26 de dezembro', pres: 'DAVID', leitor: 'OSCAR', sentinela: 'THIAGO', destaque: true, limpeza: 'LAURA, CIDA, MARILEIDE C.', ind: 'THIAGO', vol: 'ADRIANA', av: 'VANESSA',
+      orador: { nome: 'Oscar', cong: 'Senador Rui Palmeira', num: 'Nº 183' } },
+    campo: { data: 'Ter, 22 de dezembro', slots: [['6:30 às 8:00', 'OSCAR, MARILEIDE S.'], ['8:00 às 9:30', 'DAVID, CARLA'], ['9:30 às 11:00', 'MARILEIDE C., ZÉLIA']] } },
+
+  { id: 'dez-5', mes: 'dez', label: '28–30', title: '28 a 30 de dezembro', ini: '2026-12-28', fim: '2026-12-30',
+    meio: { data: 'Qua, 30 de dezembro', pres: 'OSCAR', limpeza: 'THIAGO, ADRIANA, ZÉLIA, TELMA', ind: 'DAVID', vol: 'CARLA', av: 'THIAGO',
+      prog: { leitura: 'Ezequiel 9-10', cI: '119', oI: 'OSCAR', cF: '135', oF: 'DAVID',
+        tesouros: [P(1, 'Ajude outros a sobreviver ao Armagedom', 10, 'THIAGO'), P(2, JOIAS, 10, 'OSCAR'), P(3, LEIT, 4, 'STREAM', '', 'Estudante')],
+        ministerio: [P(4, 'Iniciando conversas', 3, 'GISELE / CIDA', CASA), P(5, 'Cultivando o interesse', 4, 'RAQUEL / MARILEIDE C.', CASA), P(6, 'Explicando suas crenças', 5, 'MARILEIDE S. / AMANDA', DEMO)],
+        vida: { cantico: '60', itens: [P(7, 'Salve a si mesmo e a quem escuta você', 10, 'THIAGO'), P(8, EST, 30, 'DAVID / THIAGO', '', DIR)] } } },
+    fds: null,
+    campo: { data: 'Ter, 29 de dezembro', slots: [['6:30 às 8:00', 'OSCAR, THIAGO'], ['8:00 às 9:30', 'DAVID, CARLA'], ['9:30 às 11:00', 'TELMA, ADRIANA']] } }
+];
+
+var HORARIOS = [
+  ['Terça', 'Carrinho', '', ''],
+  ['Quarta', 'Casa em casa', '', 'THIAGO'],
+  ['Quinta', 'Estudos/revisitas', 'Casa em casa', 'OSCAR'],
+  ['Sexta', 'Cartas', 'Casa em casa', 'OSCAR'],
+  ['Sábado', 'Casa em casa', '', 'THIAGO'],
+  ['Domingo', 'Campo rural / cidade', '', 'DAVID / THIAGO']
+];
+var MESES = { nov: 'Novembro', dez: 'Dezembro' };
+var app = document.getElementById('app');
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function row(label, inner, cls) {
+  return '<div class="row' + (cls ? ' ' + cls : '') + '"><dt>' + label + '</dt><dd>' + inner + '</dd></div>';
+}
+function hoje() {
+  var d = new Date();
+  var m = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2);
+  return d.getFullYear() + '-' + m + '-' + dd;
+}
+function renderHome() {
+  app.innerHTML =
+    '<header><p class="eyebrow">Grupo Senador Rui Palmeira-AL</p><h1>Programação</h1><p class="sub">Novembro e Dezembro de 2026</p></header>' +
+    '<nav class="months" aria-label="Meses">' +
+    '<a class="month" href="#nov-1"><span class="m-name">Novembro</span><span class="m-meta">4 semanas · de 2 a 29</span></a>' +
+    '<a class="month" href="#dez-1"><span class="m-name">Dezembro</span><span class="m-meta">5 semanas · de 30/11 a 30/12</span></a>' +
+    '</nav>';
+}
+function parts(list) {
+  return '<ul class="parts">' + list.map(function (p) {
+    return '<li><span class="pn">' + p.n + '</span><span class="pt"><b>' + esc(p.t) + '</b>' +
+      (p.tag ? ' <i>' + esc(p.tag) + '</i>' : '') + ' <em>(' + p.min + ' min)</em>' +
+      (p.obs ? '<small>' + esc(p.obs) + '</small>' : '') + '</span><span class="pr">' + esc(p.resp) + '</span></li>';
+  }).join('') + '</ul>';
+}
+function colMeio(m) {
+  return '<div class="col"><h3>Meio de semana</h3><p class="date">' + esc(m.data) + '</p><dl>' +
+    row('Presidente', esc(m.pres)) +
+    row('Limpeza', esc(m.limpeza) + '<span class="cong">semanal e após a reunião</span>') +
+    row('Indicador', esc(m.ind)) + row('Volante', esc(m.vol)) + row('Áudio-vídeo', esc(m.av)) +
+    '</dl></div>';
+}
+function colFds(f) {
+  if (!f) return '<div class="col"><h3>Fim de semana</h3><p class="none">Sem reunião de fim de semana.</p></div>';
+  var orador = f.orador
+    ? '<span class="spk">' + esc(f.orador.nome) + '</span><span class="cong">' + esc(f.orador.cong) + '</span><span class="num">' + esc(f.orador.num) + '</span>'
+    : '<span class="vago">Vago</span>';
+  return '<div class="col"><h3>Fim de semana</h3><p class="date">' + esc(f.data) + '</p><dl>' +
+    row('Presidente', esc(f.pres)) +
+    row('Leitor', esc(f.leitor)) +
+    row('Orador', orador) +
+    row('Sentinela', (f.destaque ? '⭐ ' : '') + esc(f.sentinela), f.destaque ? 'hl' : '') +
+    row('Limpeza', esc(f.limpeza) + '<span class="cong">após a reunião</span>') +
+    row('Indicador', esc(f.ind)) + row('Volante', esc(f.vol)) + row('Áudio-vídeo', esc(f.av)) +
+    '</dl></div>';
+}
+function programa(m) {
+  var g = m.prog;
+  return '<details class="prog"><summary>Programa completo do meio de semana</summary><div class="prog-body">' +
+    '<p class="leit">Leitura semanal da Bíblia: ' + esc(g.leitura) + '</p>' +
+    '<p class="meta-line">Cântico ' + esc(g.cI) + ' · Oração: ' + esc(g.oI) + '</p>' +
+    '<div class="sec tes">Tesouros da Palavra de Deus</div>' + parts(g.tesouros) +
+    '<div class="sec min">Faça seu melhor no ministério</div>' + parts(g.ministerio) +
+    '<div class="sec vida">Nossa vida cristã</div><p class="meta-line">Cântico ' + esc(g.vida.cantico) + '</p>' + parts(g.vida.itens) +
+    '<p class="meta-line">Cântico final' + (g.cF ? ' ' + esc(g.cF) : '') + ' · Oração: ' + esc(g.oF) + '</p>' +
+    '</div></details>';
+}
+function campo(c) {
+  var tbl = '<details class="horarios"><summary>Horários do serviço de campo</summary><div class="tbl"><table><thead><tr><th>Dia</th><th>Manhã às 8:10</th><th>Tarde às 16:30</th><th>Dirigentes</th></tr></thead><tbody>' +
+    HORARIOS.map(function (h) {
+      return '<tr><td>' + h[0] + '</td><td>' + esc(h[1]) + '</td><td>' + (h[2] ? esc(h[2]) : '—') + '</td><td>' + (h[3] ? esc(h[3]) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table></div></details>';
+  return '<section class="campo"><h3>Serviço de campo</h3><p class="date">' + esc(c.data) + ' · testemunho público na feira e carrinho</p><dl class="slots">' +
+    c.slots.map(function (s) { return '<div class="slot"><dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') +
+    '</dl>' + tbl + '</section>';
+}
+function renderWeek(idx) {
+  var w = WEEKS[idx], t = hoje();
+  var isNow = t >= w.ini && t <= w.fim;
+  var chips = WEEKS.filter(function (x) { return x.mes === w.mes; }).map(function (x) {
+    return '<a class="chip' + (x.assembleia ? ' asm' : '') + '" href="#' + x.id + '"' + (x.id === w.id ? ' aria-current="page"' : '') + '>' + x.label + '</a>';
+  }).join('');
+  var body;
+  if (w.assembleia) {
+    body = '<div class="asm-card"><strong>Assembleia de Circuito</strong><span>Quarta, 16, e sábado, 19 de dezembro</span><span>Sem reunião nesta semana.</span></div>';
+  } else {
+    body = '<div class="cols">' + colMeio(w.meio) + colFds(w.fds) + '</div>' + programa(w.meio);
+  }
+  body += campo(w.campo);
+  var prev = WEEKS[idx - 1], next = WEEKS[idx + 1];
+  var pager = '<nav class="pager" aria-label="Semanas">' +
+    (prev ? '<a class="prev" href="#' + prev.id + '"><small>Anterior</small>' + esc(prev.label) + '</a>' : '<span class="off"></span>') +
+    (next ? '<a class="next" href="#' + next.id + '"><small>Próxima</small>' + esc(next.label) + '</a>' : '<span class="off"></span>') +
+    '</nav>';
+  app.innerHTML =
+    '<div class="topbar"><a class="back" href="#inicio">← Início</a><span class="month-label">' + MESES[w.mes] + ' 2026</span></div>' +
+    '<nav class="chips" id="chips" aria-label="Semanas de ' + MESES[w.mes] + '">' + chips + '</nav>' +
+    '<div class="week-head"><h2>' + esc(w.title) + '</h2>' + (isNow ? '<span class="badge">Esta semana</span>' : '') + '</div>' +
+    body + pager;
+  var box = document.getElementById('chips'), cur = box.querySelector('[aria-current]');
+  if (cur) box.scrollLeft = cur.offsetLeft - (box.clientWidth - cur.offsetWidth) / 2;
+}
+function route() {
+  var h = (location.hash || '').replace('#', '');
+  var idx = -1;
+  for (var i = 0; i < WEEKS.length; i++) if (WEEKS[i].id === h) idx = i;
+  if (idx < 0) renderHome(); else renderWeek(idx);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+
+</body></html>
