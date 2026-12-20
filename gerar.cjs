@@ -25,6 +25,7 @@ const anexos = docs.map(([nome,arquivo]) => {
   return [nome,'data:application/pdf;base64,'+bytes.toString('base64')];
 });
 let html = ler('index.html').replace('<link rel="stylesheet" href="estilo.css">',()=>'<style>'+ler('estilo.css')+'</style>');
+html = html.replace(/<link rel="(manifest|apple-touch-icon)"[^>]*>/g,'');
 const arquivos = {'programacao.js':escalas,'config.js':config+'\n;documentos.splice(0,documentos.length,...'+JSON.stringify(anexos)+');','app.js':app};
 for (const [nome,codigo] of Object.entries(arquivos)) {
   html = html.replace('<script src="'+nome+'"></script>',()=>'<script>\n'+codigo.replace(/<\/script/gi,'<\\/script')+'\n</script>');

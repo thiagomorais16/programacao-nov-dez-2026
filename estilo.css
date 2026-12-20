@@ -458,3 +458,7 @@ nav button {
 
 
 
+
+#comunicados {margin:14px 0;background:#e2f2ee;color:#104d47;border-radius:14px;padding:14px}
+#receber {width:100%;background:#13695f;color:white;border:none}
+#recado:not([hidden]) + #receber, #resultado:not(:empty) {margin-top:10px}

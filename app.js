@@ -181,3 +181,67 @@ for (const [nome,url] of documentos) {
 for (const nota of notas) criar('p',$('#notas'),nota);
 $('#notas').hidden = !notas.length;
 mostrar();
+
+// O comunicado funciona mesmo sem conta no serviço de notificações.
+(function configurarAvisos() {
+  const painel = $('#comunicados');
+  const botao = $('#receber');
+  const estado = $('#resultado');
+  if (avisoGeral.trim()) {
+    painel.hidden = $('#recado').hidden = false;
+    $('#recado').textContent = avisoGeral;
+  }
+  if (!oneSignalAppId.trim() || location.protocol !== 'https:') return;
+  painel.hidden = false;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+    estado.textContent = 'Para receber avisos no iPhone ou iPad, abra no Safari, toque em Compartilhar, depois em Adicionar à Tela de Início e abra pelo ícone.';
+    return;
+  }
+  if (!('Notification' in window) || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+    estado.textContent = 'Este navegador não oferece notificações. Consulte os avisos aqui.';
+    return;
+  }
+  function falhou() {
+    estado.textContent = 'Não foi possível conectar ao serviço de avisos. Recarregue a página para tentar novamente.';
+  }
+  const pasta = new URL('./',location.href).pathname;
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(servico) {
+    try {
+      await servico.init({
+        appId: oneSignalAppId.trim(),
+        serviceWorkerPath: pasta + 'OneSignalSDKWorker.js',
+        serviceWorkerParam: {scope:pasta},
+        welcomeNotification: {disable:true},
+        promptOptions: {slidedown:{prompts:[{type:'push',autoPrompt:false}]}}
+      });
+      const inscricao = servico.User.PushSubscription;
+      function atualizar() {
+        const bloqueado = Notification.permission === 'denied';
+        botao.hidden = bloqueado;
+        botao.textContent = inscricao.optedIn ? 'Desativar notificações' : 'Ativar notificações';
+        estado.textContent = bloqueado ? 'Permita notificações nas configurações do navegador para receber avisos.' :
+          inscricao.optedIn ? 'Notificações ativadas neste aparelho.' : 'Receba avisos gerais pelo OneSignal.';
+      }
+      inscricao.addEventListener('change',atualizar);
+      servico.Notifications.addEventListener('permissionChange',atualizar);
+      botao.onclick = async () => {
+        botao.disabled = true;
+        try {
+          if (inscricao.optedIn) await inscricao.optOut();
+          else await inscricao.optIn();
+          atualizar();
+        } catch {
+          estado.textContent = 'Não foi possível mudar sua inscrição. Confira a permissão e tente novamente.';
+        } finally { botao.disabled = false; }
+      };
+      atualizar();
+    } catch { falhou(); }
+  });
+  const sdk = document.createElement('script');
+  sdk.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+  sdk.onerror = falhou;
+  document.head.append(sdk);
+})();

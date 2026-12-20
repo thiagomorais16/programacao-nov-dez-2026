@@ -36,3 +36,8 @@ const documentos = [
   ["Apoio 2026", "pdfs/old4.pdf"],
   ["Presidência 2026", "pdfs/old5.pdf"],
 ];
+
+// Aviso exibido ao abrir a página. Deixe vazio para ocultar.
+const avisoGeral = "Já estão disponíveis as escalas de janeiro e fevereiro de 2027.";
+// Cole apenas o App ID público do OneSignal. Nunca coloque uma chave REST aqui.
+const oneSignalAppId = "";
